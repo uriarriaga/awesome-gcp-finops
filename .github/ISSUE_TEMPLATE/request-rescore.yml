@@ -1,0 +1,34 @@
+name: Request Repo Re-Validation
+description: Ask awesome-gcp-finops to re-score your repository after pushing updates.
+title: "[Re-score] "
+labels: ["rescore"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form after pushing improvements (e.g., `LICENSE`, `README.md`, description/topics, tests, CI, or a release) to a repository already tracked in `data/candidates.yaml`.
+
+        An automated workflow verifies that you are the repository owner (or catalog maintainer), re-scores your repo, replies with your **before → after score**, and logs the result to `reports/score_history.csv`.
+  - type: input
+    id: repo_url
+    attributes:
+      label: GitHub Repository URL
+      description: Must match the exact URL in data/candidates.yaml (e.g., https://github.com/owner/repo).
+      placeholder: https://github.com/uriarriaga/FinOps-GCP-budgets
+    validations:
+      required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: What Changed?
+      description: Briefly list the updates pushed to the default branch.
+      placeholder: "Added MIT LICENSE, repository description & topics, tests, and v1.0.0 release."
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I am the repository owner/maintainer and these updates are pushed to the default branch.
+          required: true

@@ -8,6 +8,7 @@ penalties, and writes reports/audit_queue.md and reports/audit_queue.json.
 
 from __future__ import annotations
 
+import argparse
 import base64
 import csv
 import json
@@ -412,26 +413,51 @@ def append_score_history(results: list[dict], generated_at: str) -> None:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Score candidate GitHub repositories.")
+    parser.add_argument(
+        "--only",
+        help="Optional GitHub repository URL to re-score a single candidate while preserving other rows.",
+    )
+    args = parser.parse_args()
+
     config = yaml.safe_load(CONFIG_PATH.read_text(encoding="utf-8"))
     candidates_data = yaml.safe_load(CANDIDATES_PATH.read_text(encoding="utf-8"))
     candidates = candidates_data.get("candidates") or []
 
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    results: list[dict] = []
-    for entry in candidates:
+    existing_by_url: dict[str, dict] = {}
+    if args.only:
+        target_norm = args.only.strip().rstrip("/").lower()
+        candidates_to_score = [c for c in candidates if c["url"].rstrip("/").lower() == target_norm]
+        if not candidates_to_score:
+            print(f"Candidate not found in {CANDIDATES_PATH.relative_to(ROOT)}: {args.only}", file=sys.stderr)
+            return 1
+        if REPORT_JSON_PATH.exists():
+            prior = json.loads(REPORT_JSON_PATH.read_text(encoding="utf-8"))
+            existing_by_url = {
+                item["url"].rstrip("/").lower(): item for item in prior.get("results", [])
+            }
+    else:
+        candidates_to_score = candidates
+
+    scored_now: list[dict] = []
+    for entry in candidates_to_score:
         res = score_candidate(entry, config, token)
-        results.append(res)
+        scored_now.append(res)
+        existing_by_url[res["url"].rstrip("/").lower()] = res
         print(f"Scored {res['full_name']}: {res['score']}/100 ({res['tier']})")
+
+    all_results = list(existing_by_url.values()) if args.only else scored_now
 
     generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     REPORT_MD_PATH.parent.mkdir(parents=True, exist_ok=True)
-    REPORT_MD_PATH.write_text(render_markdown(results, generated_at), encoding="utf-8", newline="\n")
+    REPORT_MD_PATH.write_text(render_markdown(all_results, generated_at), encoding="utf-8", newline="\n")
     REPORT_JSON_PATH.write_text(
-        json.dumps({"generated_at": generated_at, "results": results}, indent=2),
+        json.dumps({"generated_at": generated_at, "results": all_results}, indent=2),
         encoding="utf-8",
         newline="\n",
     )
-    append_score_history(results, generated_at)
+    append_score_history(scored_now, generated_at)
     print(
         f"Wrote {REPORT_MD_PATH.relative_to(ROOT)}, {REPORT_JSON_PATH.relative_to(ROOT)}, "
         f"and appended to {SCORE_HISTORY_PATH.relative_to(ROOT)}."

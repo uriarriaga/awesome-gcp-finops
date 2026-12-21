@@ -1,0 +1,171 @@
+name: Re-score on Request
+
+on:
+  issues:
+    types: [opened, labeled]
+  workflow_dispatch:
+    inputs:
+      repo_url:
+        description: "GitHub URL of a single candidate repo to re-score"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  rescore:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      contains(github.event.issue.labels.*.name, 'rescore')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Extract and authorize target repo
+        id: target
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_URL: ${{ inputs.repo_url }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          REPO_OWNER: ${{ github.repository_owner }}
+        run: |
+          python - <<'PY'
+          import os, re, sys, urllib.parse, yaml
+
+          event = os.environ["EVENT_NAME"]
+          if event == "workflow_dispatch":
+              url = os.environ["INPUT_URL"].strip().rstrip("/")
+              author = os.environ["REPO_OWNER"]
+          else:
+              body = os.environ.get("ISSUE_BODY") or ""
+              m = re.search(r"https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", body)
+              if not m:
+                  print("Could not find a GitHub repository URL in the issue body.", file=sys.stderr)
+                  sys.exit(1)
+              url = m.group(0).rstrip("/").removesuffix(".git")
+              author = os.environ["ISSUE_AUTHOR"]
+
+          parsed = urllib.parse.urlparse(url)
+          parts = [p for p in parsed.path.split("/") if p]
+          if len(parts) < 2:
+              print(f"Invalid GitHub URL: {url}", file=sys.stderr)
+              sys.exit(1)
+          target_owner = parts[0]
+          catalog_owner = os.environ["REPO_OWNER"]
+
+          candidates = (yaml.safe_load(open("data/candidates.yaml", encoding="utf-8")) or {}).get("candidates", [])
+          known = {c["url"].rstrip("/").lower() for c in candidates}
+          if url.lower() not in known:
+              print(f"URL is not in data/candidates.yaml: {url}", file=sys.stderr)
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+                  out.write("authorized=false\n")
+                  out.write(f"reason=Repository `{url}` is not yet tracked in `data/candidates.yaml`.\n")
+                  out.write(f"url={url}\n")
+              sys.exit(0)
+
+          if author.lower() not in {target_owner.lower(), catalog_owner.lower()}:
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+                  out.write("authorized=false\n")
+                  out.write(f"reason=Only the repo owner (`@{target_owner}`) or catalog maintainer (`@{catalog_owner}`) can trigger re-validation.\n")
+                  out.write(f"url={url}\n")
+              sys.exit(0)
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write("authorized=true\n")
+              out.write(f"url={url}\n")
+          PY
+
+      - name: Capture previous score and re-score target repo
+        id: score
+        if: steps.target.outputs.authorized == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TARGET_URL: ${{ steps.target.outputs.url }}
+        run: |
+          python - <<'PY'
+          import json, os, pathlib
+          p = pathlib.Path("reports/audit_queue.json")
+          norm = os.environ["TARGET_URL"].rstrip("/").lower()
+          prev = None
+          if p.exists():
+              for r in json.loads(p.read_text(encoding="utf-8")).get("results", []):
+                  if r.get("url", "").rstrip("/").lower() == norm:
+                      prev = r
+                      break
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"old_score={prev['score'] if prev else 'N/A'}\n")
+              out.write(f"old_tier={prev['tier'] if prev else 'N/A'}\n")
+          PY
+          python scripts/score_repos.py --only "$TARGET_URL"
+          python - <<'PY'
+          import json, os, pathlib
+          p = pathlib.Path("reports/audit_queue.json")
+          norm = os.environ["TARGET_URL"].rstrip("/").lower()
+          curr = next(
+              r for r in json.loads(p.read_text(encoding="utf-8")).get("results", [])
+              if r.get("url", "").rstrip("/").lower() == norm
+          )
+          flags = ", ".join(curr["flags"]) if curr["flags"] else "None"
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"new_score={curr['score']}\n")
+              out.write(f"new_tier={curr['tier']}\n")
+              out.write(f"flags={flags}\n")
+              out.write(f"full_name={curr['full_name']}\n")
+          PY
+
+      - name: Commit updated reports
+        if: steps.target.outputs.authorized == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/audit_queue.md reports/audit_queue.json reports/score_history.csv
+          if git diff --cached --quiet; then
+            echo "No changes to reports."
+          else
+            git commit -m "chore: re-score ${{ steps.score.outputs.full_name }}"
+            git push
+          fi
+
+      - name: Comment result on issue and close
+        if: github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          AUTHORIZED: ${{ steps.target.outputs.authorized }}
+          REASON: ${{ steps.target.outputs.reason }}
+          REPO_URL: ${{ steps.target.outputs.url }}
+          OLD_SCORE: ${{ steps.score.outputs.old_score }}
+          OLD_TIER: ${{ steps.score.outputs.old_tier }}
+          NEW_SCORE: ${{ steps.score.outputs.new_score }}
+          NEW_TIER: ${{ steps.score.outputs.new_tier }}
+          FLAGS: ${{ steps.score.outputs.flags }}
+        run: |
+          if [ "$AUTHORIZED" = "true" ]; then
+            gh issue comment "$ISSUE_NUMBER" --body "### Re-Validation Complete ✅
+
+          - **Repository:** ${REPO_URL}
+          - **Previous:** ${OLD_SCORE}/100 (\`${OLD_TIER}\`)
+          - **Updated:** **${NEW_SCORE}/100** (\`${NEW_TIER}\`)
+          - **Flags:** ${FLAGS}
+
+          Reports updated in [reports/audit_queue.md](https://github.com/${{ github.repository }}/blob/main/reports/audit_queue.md) and appended to [reports/score_history.csv](https://github.com/${{ github.repository }}/blob/main/reports/score_history.csv)."
+            gh issue close "$ISSUE_NUMBER"
+          else
+            gh issue comment "$ISSUE_NUMBER" --body "### Re-Validation Not Started
+
+          ${REASON}
+
+          If this repo is new, please open a **Submit a GCP FinOps Repository** issue first."
+          fi
