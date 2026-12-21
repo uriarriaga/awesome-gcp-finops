@@ -26,3 +26,8 @@ candidates:
     suggested_phase: operate
     source: owner-poc
     notes: "Calibration baseline — shell utility scripts without README"
+
+  - url: https://github.com/uriarriaga/FinOps-GCP-budgets
+    suggested_phase: inform
+    source: owner-poc
+    notes: "Made public — currently scaffold README only (pre-audit evaluation)"
