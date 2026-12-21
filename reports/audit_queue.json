@@ -1,0 +1,159 @@
+{
+  "generated_at": "2026-12-21 00:50 UTC",
+  "results": [
+    {
+      "full_name": "uriarriaga/gcp-billing-budgets-toolkit",
+      "url": "https://github.com/uriarriaga/gcp-billing-budgets-toolkit",
+      "suggested_phase": "inform",
+      "detected_phase": "operate",
+      "source": "owner-poc",
+      "notes": "Calibration baseline \u2014 active Terraform/BigQuery budgets toolkit",
+      "stars": 0,
+      "days_since_push": 21,
+      "license": "None",
+      "score": 64,
+      "tier": "P2 Standard",
+      "breakdown": {
+        "maintenance": 25,
+        "relevance": 25,
+        "documentation": 14,
+        "adoption": 0,
+        "hygiene": 5,
+        "phase_clarity": 5,
+        "penalties": -10
+      },
+      "flags": [
+        "No license (-10)"
+      ],
+      "matched_keywords": [
+        "bigquery",
+        "billing",
+        "budget",
+        "cloud billing",
+        "cost",
+        "finops",
+        "gcp",
+        "google cloud"
+      ]
+    },
+    {
+      "full_name": "uriarriaga/gcp-consumption-dashbord",
+      "url": "https://github.com/uriarriaga/gcp-consumption-dashbord",
+      "suggested_phase": "inform",
+      "detected_phase": "inform",
+      "source": "owner-poc",
+      "notes": "Calibration baseline \u2014 active AI/GenAI BigQuery + Looker Studio dashboard",
+      "stars": 0,
+      "days_since_push": 74,
+      "license": "MIT",
+      "score": 72,
+      "tier": "P2 Standard",
+      "breakdown": {
+        "maintenance": 25,
+        "relevance": 25,
+        "documentation": 17,
+        "adoption": 0,
+        "hygiene": 0,
+        "phase_clarity": 5,
+        "penalties": 0
+      },
+      "flags": [],
+      "matched_keywords": [
+        "bigquery",
+        "billing",
+        "cloud billing",
+        "cost",
+        "discount",
+        "gcp",
+        "google cloud",
+        "spend"
+      ]
+    },
+    {
+      "full_name": "uriarriaga/GCP-Log-Ingestion-Cost-Optimization",
+      "url": "https://github.com/uriarriaga/GCP-Log-Ingestion-Cost-Optimization",
+      "suggested_phase": "optimize",
+      "detected_phase": "optimize",
+      "source": "owner-poc",
+      "notes": "Calibration baseline \u2014 currently placeholder (expected low score)",
+      "stars": 0,
+      "days_since_push": 106,
+      "license": "MIT",
+      "score": 20,
+      "tier": "Defer",
+      "breakdown": {
+        "maintenance": 18,
+        "relevance": 15,
+        "documentation": 4,
+        "adoption": 0,
+        "hygiene": 0,
+        "phase_clarity": 3,
+        "penalties": -20
+      },
+      "flags": [
+        "Placeholder (-20)"
+      ],
+      "matched_keywords": [
+        "cost",
+        "gcp",
+        "optimization"
+      ]
+    },
+    {
+      "full_name": "uriarriaga/gcp-org-label-enforcer",
+      "url": "https://github.com/uriarriaga/gcp-org-label-enforcer",
+      "suggested_phase": "operate",
+      "detected_phase": "operate",
+      "source": "owner-poc",
+      "notes": "Calibration baseline \u2014 active Python Custom Org Policy label enforcer",
+      "stars": 0,
+      "days_since_push": 106,
+      "license": "MIT",
+      "score": 61,
+      "tier": "P2 Standard",
+      "breakdown": {
+        "maintenance": 18,
+        "relevance": 17,
+        "documentation": 16,
+        "adoption": 0,
+        "hygiene": 5,
+        "phase_clarity": 5,
+        "penalties": 0
+      },
+      "flags": [],
+      "matched_keywords": [
+        "cloud asset",
+        "gcp",
+        "gke",
+        "google cloud",
+        "label"
+      ]
+    },
+    {
+      "full_name": "uriarriaga/change_billing_account",
+      "url": "https://github.com/uriarriaga/change_billing_account",
+      "suggested_phase": "operate",
+      "detected_phase": "unknown",
+      "source": "owner-poc",
+      "notes": "Calibration baseline \u2014 shell utility scripts without README",
+      "stars": 0,
+      "days_since_push": 377,
+      "license": "MIT",
+      "score": 13,
+      "tier": "Defer",
+      "breakdown": {
+        "maintenance": 3,
+        "relevance": 4,
+        "documentation": 4,
+        "adoption": 0,
+        "hygiene": 2,
+        "phase_clarity": 0,
+        "penalties": 0
+      },
+      "flags": [],
+      "matched_keywords": [
+        "billing"
+      ]
+    }
+  ]
+}
