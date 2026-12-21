@@ -1,0 +1,48 @@
+name: Submit a GCP FinOps Repository
+description: Propose a public GitHub repository for inclusion in Awesome GCP FinOps.
+title: "[Repo] "
+labels: ["submission"]
+body:
+  - type: input
+    id: repo_url
+    attributes:
+      label: GitHub Repository URL
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: dropdown
+    id: primary_phase
+    attributes:
+      label: Primary FinOps Phase
+      description: Select the primary FinOps Foundation Framework phase this repo supports.
+      options:
+        - inform
+        - optimize
+        - operate
+    validations:
+      required: true
+  - type: checkboxes
+    id: secondary_phases
+    attributes:
+      label: Secondary Phases (optional)
+      options:
+        - label: inform
+        - label: optimize
+        - label: operate
+  - type: textarea
+    id: description
+    attributes:
+      label: Short Description
+      description: Briefly explain what this repository does and how it helps with GCP FinOps.
+    validations:
+      required: true
+  - type: input
+    id: gcp_services
+    attributes:
+      label: GCP Services Covered
+      placeholder: Cloud Billing, BigQuery, GKE, Cloud Logging
+  - type: input
+    id: languages
+    attributes:
+      label: Primary Languages / Stack
+      placeholder: HCL, Python, SQL, Shell

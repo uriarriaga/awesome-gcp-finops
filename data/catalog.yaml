@@ -1,0 +1,139 @@
+# Awesome GCP FinOps — Repository Catalog
+# Single source of truth for README.md generation and CI validation.
+# Phases strictly follow the 3 official FinOps Foundation Framework phases:
+#   - inform
+#   - optimize
+#   - operate
+
+repositories:
+  - name: gcp-billing-budgets-toolkit
+    url: https://github.com/uriarriaga/gcp-billing-budgets-toolkit
+    owner: uriarriaga
+    description: >-
+      Production-ready toolkit for deploying and right-sizing Google Cloud
+      Billing Budgets across top-spending projects and 50 First-Party (1P)
+      GCP services while isolating Third-Party (3P) Cloud Marketplace charges.
+    primary_phase: inform
+    secondary_phases:
+      - operate
+    capabilities:
+      - Budgets & Alerts
+      - Forecasting
+      - Billing Export
+    gcp_services:
+      - Cloud Billing
+      - BigQuery
+      - Pub/Sub
+    languages:
+      - HCL
+      - Shell
+      - SQL
+    status: active
+    tags:
+      - terraform
+      - budgets
+      - first-party
+      - bigquery
+
+  - name: gcp-consumption-dashbord
+    url: https://github.com/uriarriaga/gcp-consumption-dashbord
+    owner: uriarriaga
+    description: >-
+      Turnkey toolkit that transforms Google Cloud Billing Export (BigQuery)
+      into a curated AI / GenAI consumption and cost dashboard in Looker Studio
+      via the vw_ai_consumption_master view.
+    primary_phase: inform
+    secondary_phases: []
+    capabilities:
+      - Cost Allocation
+      - Data Analysis & Showback
+      - Reporting & Analytics
+    gcp_services:
+      - Cloud Billing
+      - BigQuery
+      - Vertex AI
+      - Looker Studio
+    languages:
+      - Shell
+      - Python
+      - SQL
+    status: active
+    tags:
+      - ai-costs
+      - genai
+      - looker-studio
+      - bigquery
+
+  - name: GCP-Log-Ingestion-Cost-Optimization
+    url: https://github.com/uriarriaga/GCP-Log-Ingestion-Cost-Optimization
+    owner: uriarriaga
+    description: >-
+      Repository dedicated to Google Cloud Logging ingestion cost optimization.
+      Currently a placeholder awaiting initial tooling and guides.
+    primary_phase: optimize
+    secondary_phases: []
+    capabilities:
+      - Workload Optimization
+      - Cloud Usage Optimization
+    gcp_services:
+      - Cloud Logging
+    languages: []
+    status: wip
+    tags:
+      - logging
+      - cost-optimization
+      - placeholder
+
+  - name: gcp-org-label-enforcer
+    url: https://github.com/uriarriaga/gcp-org-label-enforcer
+    owner: uriarriaga
+    description: >-
+      Inspects Google Cloud Asset Inventory to discover resources and generates
+      and enforces Custom Organization Policies (CuOP) requiring labels across
+      compatible GCP services.
+    primary_phase: operate
+    secondary_phases:
+      - inform
+    capabilities:
+      - Allocation & Labeling Governance
+      - Policy-as-Code
+      - FinOps Practice Operations
+    gcp_services:
+      - Cloud Asset Inventory
+      - Organization Policy
+      - Pub/Sub
+      - Cloud Storage
+      - Compute Engine
+      - Dataproc
+      - GKE
+    languages:
+      - Python
+    status: active
+    tags:
+      - governance
+      - labels
+      - org-policy
+      - cuop
+
+  - name: change_billing_account
+    url: https://github.com/uriarriaga/change_billing_account
+    owner: uriarriaga
+    description: >-
+      Utility scripts to list GCP organization projects and migrate or update
+      their linked Cloud Billing account.
+    primary_phase: operate
+    secondary_phases: []
+    capabilities:
+      - Billing Account Management
+      - FinOps Automation
+    gcp_services:
+      - Cloud Billing
+      - Cloud Resource Manager
+    languages:
+      - Shell
+      - Python
+    status: active
+    tags:
+      - billing-account
+      - automation
+      - governance

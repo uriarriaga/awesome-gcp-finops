@@ -1,0 +1,33 @@
+name: Validate Catalog
+
+on:
+  pull_request:
+    paths:
+      - "data/catalog.yaml"
+      - "README.md"
+      - "scripts/**"
+      - ".github/workflows/validate.yml"
+  push:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate catalog schema
+        run: python scripts/validate_catalog.py
+
+      - name: Check README is in sync with catalog.yaml
+        run: python scripts/generate_readme.py --check
