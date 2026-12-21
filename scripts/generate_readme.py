@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -11,6 +12,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG_PATH = ROOT / "data" / "catalog.yaml"
+AUDIT_QUEUE_PATH = ROOT / "reports" / "audit_queue.json"
 README_PATH = ROOT / "README.md"
 
 PHASES = [
@@ -31,11 +33,19 @@ PHASES = [
     ),
 ]
 
-STATUS_LABELS = {
-    "active": "Active",
-    "wip": "WIP / Placeholder",
-    "archived": "Archived",
-}
+def load_tier_map() -> dict[str, str]:
+    """Load latest pre-audit tiers keyed by normalized GitHub URL."""
+    if not AUDIT_QUEUE_PATH.exists():
+        return {}
+    try:
+        payload = json.loads(AUDIT_QUEUE_PATH.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {}
+    return {
+        item["url"].rstrip("/").lower(): item["tier"]
+        for item in payload.get("results", [])
+        if item.get("url") and item.get("tier")
+    }
 
 
 def format_list(values: list[str] | None, fallback: str = "—") -> str:
@@ -44,12 +54,12 @@ def format_list(values: list[str] | None, fallback: str = "—") -> str:
     return ", ".join(values)
 
 
-def render_phase_table(entries: list[dict]) -> str:
+def render_phase_table(entries: list[dict], tier_map: dict[str, str]) -> str:
     if not entries:
-        return "_No repositories listed yet._\n"
+        return "_No active repositories listed yet._\n"
 
     lines = [
-        "| Repository | Description | Secondary Phase | GCP Services | Stack | Status |",
+        "| Repository | Description | Secondary Phase | GCP Services | Stack | Tier |",
         "| :--- | :--- | :--- | :--- | :--- | :--- |",
     ]
     for repo in sorted(entries, key=lambda r: r["name"].lower()):
@@ -58,14 +68,15 @@ def render_phase_table(entries: list[dict]) -> str:
         secondary = format_list([p.capitalize() for p in repo.get("secondary_phases") or []])
         services = format_list(repo.get("gcp_services") or [])
         stack = format_list(repo.get("languages") or [])
-        status = STATUS_LABELS.get(repo["status"], repo["status"])
-        lines.append(f"| {name_link} | {desc} | {secondary} | {services} | {stack} | {status} |")
+        norm_url = repo["url"].rstrip("/").lower()
+        tier = tier_map.get(norm_url) or repo.get("tier") or "—"
+        lines.append(f"| {name_link} | {desc} | {secondary} | {services} | {stack} | {tier} |")
 
     return "\n".join(lines) + "\n"
 
 
-def render_readme(data: dict) -> str:
-    repos = data["repositories"]
+def render_readme(data: dict, tier_map: dict[str, str]) -> str:
+    repos = [r for r in data["repositories"] if r.get("status") == "active"]
     grouped: dict[str, list[dict]] = {key: [] for key, _, _ in PHASES}
     for repo in repos:
         grouped[repo["primary_phase"]].append(repo)
@@ -108,7 +119,7 @@ def render_readme(data: dict) -> str:
                 "",
                 subtitle,
                 "",
-                render_phase_table(grouped[key]).rstrip("\n"),
+                render_phase_table(grouped[key], tier_map).rstrip("\n"),
                 "",
             ]
         )
@@ -151,7 +162,8 @@ def main() -> int:
     args = parser.parse_args()
 
     data = yaml.safe_load(CATALOG_PATH.read_text(encoding="utf-8"))
-    rendered = render_readme(data)
+    tier_map = load_tier_map()
+    rendered = render_readme(data, tier_map)
 
     if args.check:
         if not README_PATH.exists():

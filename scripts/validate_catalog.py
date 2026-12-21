@@ -10,7 +10,8 @@ from urllib.parse import urlparse
 import yaml
 
 VALID_PHASES = {"inform", "optimize", "operate"}
-VALID_STATUSES = {"active", "wip", "archived"}
+VALID_STATUSES = {"active"}
+VALID_TIERS = {"P1 Fast-Track", "P2 Standard", "P3 Watchlist", "Defer"}
 REQUIRED_FIELDS = {
     "name",
     "url",
@@ -101,7 +102,13 @@ def validate_catalog(path: Path = CATALOG_PATH) -> list[str]:
         status = entry.get("status")
         if isinstance(status, str) and status not in VALID_STATUSES:
             errors.append(
-                f"{prefix}: invalid status '{status}'. Must be one of {sorted(VALID_STATUSES)}."
+                f"{prefix}: invalid status '{status}'. Only active repositories are allowed in catalog.yaml."
+            )
+
+        tier = entry.get("tier")
+        if tier is not None and tier not in VALID_TIERS:
+            errors.append(
+                f"{prefix}: invalid tier '{tier}'. Must be one of {sorted(VALID_TIERS)}."
             )
 
         for field in LIST_FIELDS:

@@ -29,6 +29,7 @@ repositories:
       - Shell
       - SQL
     status: active
+    tier: P2 Standard
     tags:
       - terraform
       - budgets
@@ -58,31 +59,12 @@ repositories:
       - Python
       - SQL
     status: active
+    tier: P2 Standard
     tags:
       - ai-costs
       - genai
       - looker-studio
       - bigquery
-
-  - name: GCP-Log-Ingestion-Cost-Optimization
-    url: https://github.com/uriarriaga/GCP-Log-Ingestion-Cost-Optimization
-    owner: uriarriaga
-    description: >-
-      Repository dedicated to Google Cloud Logging ingestion cost optimization.
-      Currently a placeholder awaiting initial tooling and guides.
-    primary_phase: optimize
-    secondary_phases: []
-    capabilities:
-      - Workload Optimization
-      - Cloud Usage Optimization
-    gcp_services:
-      - Cloud Logging
-    languages: []
-    status: wip
-    tags:
-      - logging
-      - cost-optimization
-      - placeholder
 
   - name: gcp-org-label-enforcer
     url: https://github.com/uriarriaga/gcp-org-label-enforcer
@@ -109,6 +91,7 @@ repositories:
     languages:
       - Python
     status: active
+    tier: P2 Standard
     tags:
       - governance
       - labels
@@ -133,6 +116,7 @@ repositories:
       - Shell
       - Python
     status: active
+    tier: Defer
     tags:
       - billing-account
       - automation
