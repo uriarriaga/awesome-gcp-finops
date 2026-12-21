@@ -9,6 +9,7 @@ penalties, and writes reports/audit_queue.md and reports/audit_queue.json.
 from __future__ import annotations
 
 import base64
+import csv
 import json
 import math
 import os
@@ -26,6 +27,28 @@ CONFIG_PATH = ROOT / "config" / "scoring_weights.yaml"
 CANDIDATES_PATH = ROOT / "data" / "candidates.yaml"
 REPORT_MD_PATH = ROOT / "reports" / "audit_queue.md"
 REPORT_JSON_PATH = ROOT / "reports" / "audit_queue.json"
+SCORE_HISTORY_PATH = ROOT / "reports" / "score_history.csv"
+
+HISTORY_COLUMNS = [
+    "timestamp",
+    "repo",
+    "url",
+    "score",
+    "tier",
+    "suggested_phase",
+    "detected_phase",
+    "maintenance",
+    "relevance",
+    "documentation",
+    "adoption",
+    "hygiene",
+    "phase_clarity",
+    "penalties",
+    "stars",
+    "days_since_push",
+    "license",
+    "flags",
+]
 
 
 def parse_owner_repo(url: str) -> tuple[str, str]:
@@ -354,6 +377,40 @@ def render_markdown(results: list[dict], generated_at: str) -> str:
     return "\n".join(lines)
 
 
+def append_score_history(results: list[dict], generated_at: str) -> None:
+    """Append the current scoring run to reports/score_history.csv."""
+    SCORE_HISTORY_PATH.parent.mkdir(parents=True, exist_ok=True)
+    write_header = not SCORE_HISTORY_PATH.exists() or SCORE_HISTORY_PATH.stat().st_size == 0
+    with SCORE_HISTORY_PATH.open("a", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=HISTORY_COLUMNS)
+        if write_header:
+            writer.writeheader()
+        for r in results:
+            b = r["breakdown"]
+            writer.writerow(
+                {
+                    "timestamp": generated_at,
+                    "repo": r["full_name"],
+                    "url": r["url"],
+                    "score": r["score"],
+                    "tier": r["tier"],
+                    "suggested_phase": r["suggested_phase"],
+                    "detected_phase": r["detected_phase"],
+                    "maintenance": b["maintenance"],
+                    "relevance": b["relevance"],
+                    "documentation": b["documentation"],
+                    "adoption": b["adoption"],
+                    "hygiene": b["hygiene"],
+                    "phase_clarity": b["phase_clarity"],
+                    "penalties": b["penalties"],
+                    "stars": r["stars"],
+                    "days_since_push": r["days_since_push"],
+                    "license": r["license"],
+                    "flags": "; ".join(r["flags"]),
+                }
+            )
+
+
 def main() -> int:
     config = yaml.safe_load(CONFIG_PATH.read_text(encoding="utf-8"))
     candidates_data = yaml.safe_load(CANDIDATES_PATH.read_text(encoding="utf-8"))
@@ -374,7 +431,11 @@ def main() -> int:
         encoding="utf-8",
         newline="\n",
     )
-    print(f"Wrote {REPORT_MD_PATH.relative_to(ROOT)} and {REPORT_JSON_PATH.relative_to(ROOT)}.")
+    append_score_history(results, generated_at)
+    print(
+        f"Wrote {REPORT_MD_PATH.relative_to(ROOT)}, {REPORT_JSON_PATH.relative_to(ROOT)}, "
+        f"and appended to {SCORE_HISTORY_PATH.relative_to(ROOT)}."
+    )
     return 0
 
 
