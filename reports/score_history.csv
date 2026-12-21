@@ -15,3 +15,9 @@ timestamp,repo,url,score,tier,suggested_phase,detected_phase,maintenance,relevan
 2026-12-21 01:03 UTC,uriarriaga/gcp-org-label-enforcer,https://github.com/uriarriaga/gcp-org-label-enforcer,61,P2 Standard,operate,operate,18,17,16,0,5,5,0,0,106,MIT,
 2026-12-21 01:03 UTC,uriarriaga/change_billing_account,https://github.com/uriarriaga/change_billing_account,13,Defer,operate,unknown,3,4,4,0,2,0,0,0,377,MIT,
 2026-12-21 01:03 UTC,uriarriaga/FinOps-GCP-budgets,https://github.com/uriarriaga/FinOps-GCP-budgets,64,P2 Standard,inform,inform,25,25,13,0,6,5,-10,0,0,None,No license (-10)
+2026-12-21 01:26 UTC,uriarriaga/gcp-billing-budgets-toolkit,https://github.com/uriarriaga/gcp-billing-budgets-toolkit,64,P2 Standard,inform,operate,25,25,14,0,5,5,-10,0,21,None,No license (-10)
+2026-12-21 01:26 UTC,uriarriaga/gcp-consumption-dashbord,https://github.com/uriarriaga/gcp-consumption-dashbord,72,P2 Standard,inform,inform,25,25,17,0,0,5,0,0,74,MIT,
+2026-12-21 01:26 UTC,uriarriaga/GCP-Log-Ingestion-Cost-Optimization,https://github.com/uriarriaga/GCP-Log-Ingestion-Cost-Optimization,20,Defer,optimize,optimize,18,15,4,0,0,3,-20,0,106,MIT,Placeholder (-20)
+2026-12-21 01:26 UTC,uriarriaga/gcp-org-label-enforcer,https://github.com/uriarriaga/gcp-org-label-enforcer,61,P2 Standard,operate,operate,18,17,16,0,5,5,0,0,106,MIT,
+2026-12-21 01:26 UTC,uriarriaga/change_billing_account,https://github.com/uriarriaga/change_billing_account,13,Defer,operate,unknown,3,4,4,0,2,0,0,0,377,MIT,
+2026-12-21 01:26 UTC,uriarriaga/FinOps-GCP-budgets,https://github.com/uriarriaga/FinOps-GCP-budgets,80,P1 Fast-Track,inform,inform,25,25,19,0,6,5,0,0,0,MIT,
