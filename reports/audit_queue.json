@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21 07:32 UTC",
+  "generated_at": "2026-12-21 07:42 UTC",
   "results": [
     {
       "full_name": "uriarriaga/gcp-billing-budgets-toolkit",
@@ -44,7 +44,7 @@
       "source": "owner-poc",
       "notes": "Calibration baseline \u2014 active AI/GenAI BigQuery + Looker Studio dashboard",
       "stars": 0,
-      "days_since_push": 74,
+      "days_since_push": 75,
       "license": "MIT",
       "score": 72,
       "tier": "P2 Standard",
@@ -77,7 +77,7 @@
       "source": "owner-poc",
       "notes": "Calibration baseline \u2014 currently placeholder (expected low score)",
       "stars": 0,
-      "days_since_push": 106,
+      "days_since_push": 107,
       "license": "MIT",
       "score": 20,
       "tier": "Defer",
@@ -107,7 +107,7 @@
       "source": "owner-poc",
       "notes": "Calibration baseline \u2014 active Python Custom Org Policy label enforcer",
       "stars": 0,
-      "days_since_push": 106,
+      "days_since_push": 107,
       "license": "MIT",
       "score": 61,
       "tier": "P2 Standard",
