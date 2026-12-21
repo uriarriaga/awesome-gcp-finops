@@ -1,0 +1,115 @@
+# Configurable weights, keywords, penalties, and triage tiers
+# for scripts/score_repos.py (100-point base rubric).
+
+weights:
+  maintenance: 25
+  relevance: 25
+  documentation: 20
+  adoption: 15
+  hygiene: 10
+  phase_clarity: 5
+
+penalties:
+  archived: -30
+  placeholder: -20          # fewer than 3 files in root
+  no_license: -10
+  unmodified_fork: -15      # fork with 0 stars and no recent updates ahead of parent
+
+tiers:
+  - name: "P1 Fast-Track"
+    min_score: 80
+    action: "Audit first; strong candidate for data/catalog.yaml"
+  - name: "P2 Standard"
+    min_score: 60
+    action: "Review README/code briefly to confirm FinOps value"
+  - name: "P3 Watchlist"
+    min_score: 40
+    action: "Hold unless filling a major phase gap"
+  - name: "Defer"
+    min_score: 0
+    action: "Likely stale, empty, or off-topic; skip for now"
+
+keywords:
+  gcp:
+    - "gcp"
+    - "google cloud"
+    - "bigquery"
+    - "gke"
+    - "cloud billing"
+    - "cloud logging"
+    - "cloud asset"
+    - "organization policy"
+    - "looker studio"
+    - "vertex ai"
+    - "cloud run"
+    - "compute engine"
+    - "dataproc"
+    - "pub/sub"
+    - "cloud storage"
+  finops:
+    - "finops"
+    - "cost"
+    - "billing"
+    - "budget"
+    - "spend"
+    - "discount"
+    - "cud"
+    - "sud"
+    - "label"
+    - "allocation"
+    - "showback"
+    - "chargeback"
+    - "forecast"
+    - "optimization"
+    - "optimize"
+    - "waste"
+    - "right-siz"
+  phases:
+    inform:
+      - "budget"
+      - "dashboard"
+      - "report"
+      - "forecast"
+      - "visibility"
+      - "showback"
+      - "chargeback"
+      - "allocation"
+      - "analytics"
+      - "billing export"
+    optimize:
+      - "optimiz"
+      - "waste"
+      - "right-siz"
+      - "idle"
+      - "unused"
+      - "zombie"
+      - "cud"
+      - "commitment"
+      - "log ingestion"
+      - "savings"
+    operate:
+      - "policy"
+      - "enforce"
+      - "govern"
+      - "automate"
+      - "automation"
+      - "terraform"
+      - "org policy"
+      - "cuop"
+      - "migrate"
+      - "billing account"
+
+hygiene_files:
+  manifests:
+    - "requirements.txt"
+    - "pyproject.toml"
+    - "package.json"
+    - "go.mod"
+    - "Cargo.toml"
+    - "terraform"
+    - "main.tf"
+  docs_indicators:
+    - "docs"
+    - "CONTRIBUTING.md"
+    - "SECURITY.md"
+    - "CHANGELOG.md"

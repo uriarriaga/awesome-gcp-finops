@@ -1,0 +1,49 @@
+name: Score Candidates
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "data/candidates.yaml"
+      - "config/scoring_weights.yaml"
+      - "scripts/score_repos.py"
+      - ".github/workflows/score-candidates.yml"
+  schedule:
+    - cron: "0 6 * * 1"  # Weekly on Mondays at 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Score candidate repositories
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/score_repos.py
+
+      - name: Commit updated audit queue report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/audit_queue.md reports/audit_queue.json
+          if git diff --cached --quiet; then
+            echo "No changes to audit queue reports."
+          else
+            git commit -m "chore: update pre-audit repository scores"
+            git push
+          fi

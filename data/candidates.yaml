@@ -1,0 +1,28 @@
+# Candidate queue for pre-audit scoring (scripts/score_repos.py).
+# Initially seeded with uriarriaga's 5 public PoC repos to calibrate weights.
+
+candidates:
+  - url: https://github.com/uriarriaga/gcp-billing-budgets-toolkit
+    suggested_phase: inform
+    source: owner-poc
+    notes: "Calibration baseline — active Terraform/BigQuery budgets toolkit"
+
+  - url: https://github.com/uriarriaga/gcp-consumption-dashbord
+    suggested_phase: inform
+    source: owner-poc
+    notes: "Calibration baseline — active AI/GenAI BigQuery + Looker Studio dashboard"
+
+  - url: https://github.com/uriarriaga/GCP-Log-Ingestion-Cost-Optimization
+    suggested_phase: optimize
+    source: owner-poc
+    notes: "Calibration baseline — currently placeholder (expected low score)"
+
+  - url: https://github.com/uriarriaga/gcp-org-label-enforcer
+    suggested_phase: operate
+    source: owner-poc
+    notes: "Calibration baseline — active Python Custom Org Policy label enforcer"
+
+  - url: https://github.com/uriarriaga/change_billing_account
+    suggested_phase: operate
+    source: owner-poc
+    notes: "Calibration baseline — shell utility scripts without README"
