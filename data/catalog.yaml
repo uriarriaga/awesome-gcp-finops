@@ -6,6 +6,37 @@
 #   - operate
 
 repositories:
+  - name: FinOps-GCP-budgets
+    url: https://github.com/uriarriaga/FinOps-GCP-budgets
+    owner: uriarriaga
+    description: >-
+      Generate trackable Terraform GCP billing budgets from BigQuery detailed
+      billing exports using Python or Go.
+    primary_phase: inform
+    secondary_phases:
+      - operate
+    capabilities:
+      - Budgets & Alerts
+      - Billing Export
+      - FinOps Automation
+    gcp_services:
+      - Cloud Billing
+      - BigQuery
+    languages:
+      - Python
+      - Go
+      - HCL
+      - SQL
+    status: active
+    tier: P1 Fast-Track
+    tags:
+      - budgets
+      - cloud-billing
+      - terraform
+      - bigquery
+      - go
+      - python
+
   - name: gcp-billing-budgets-toolkit
     url: https://github.com/uriarriaga/gcp-billing-budgets-toolkit
     owner: uriarriaga
