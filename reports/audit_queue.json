@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22 03:30 UTC",
+  "generated_at": "2026-12-22 23:31 UTC",
   "results": [
     {
       "full_name": "uriarriaga/gcp-billing-budgets-toolkit",
@@ -77,26 +77,29 @@
       "source": "owner-poc",
       "notes": "Calibration baseline \u2014 currently placeholder (expected low score)",
       "stars": 0,
-      "days_since_push": 107,
+      "days_since_push": 0,
       "license": "MIT",
-      "score": 20,
-      "tier": "Defer",
+      "score": 74,
+      "tier": "P2 Standard",
       "breakdown": {
-        "maintenance": 18,
-        "relevance": 15,
-        "documentation": 4,
+        "maintenance": 25,
+        "relevance": 25,
+        "documentation": 16,
         "adoption": 0,
-        "hygiene": 0,
-        "phase_clarity": 3,
-        "penalties": -20
+        "hygiene": 3,
+        "phase_clarity": 5,
+        "penalties": 0
       },
-      "flags": [
-        "Placeholder (-20)"
-      ],
+      "flags": [],
       "matched_keywords": [
+        "bigquery",
+        "billing",
+        "cloud billing",
         "cost",
         "gcp",
-        "optimization"
+        "google cloud",
+        "optimization",
+        "optimize"
       ]
     },
     {

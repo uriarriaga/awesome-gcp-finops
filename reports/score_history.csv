@@ -35,3 +35,4 @@ timestamp,repo,url,score,tier,suggested_phase,detected_phase,maintenance,relevan
 2026-12-21 13:58 UTC,uriarriaga/change_billing_account,https://github.com/uriarriaga/change_billing_account,13,Defer,operate,unknown,3,4,4,0,2,0,0,0,377,MIT,
 2026-12-21 13:58 UTC,uriarriaga/FinOps-GCP-budgets,https://github.com/uriarriaga/FinOps-GCP-budgets,80,P1 Fast-Track,inform,inform,25,25,19,0,6,5,0,0,0,MIT,
 2026-12-22 03:30 UTC,uriarriaga/FinOps-GCP-budgets,https://github.com/uriarriaga/FinOps-GCP-budgets,85,P1 Fast-Track,inform,inform,25,25,20,0,10,5,0,0,0,MIT,
+2026-12-22 23:31 UTC,uriarriaga/GCP-Log-Ingestion-Cost-Optimization,https://github.com/uriarriaga/GCP-Log-Ingestion-Cost-Optimization,74,P2 Standard,optimize,optimize,25,25,16,0,3,5,0,0,0,MIT,
